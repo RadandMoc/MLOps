@@ -8,10 +8,18 @@ dependencies = [
     "clean-text>=0.6.0",
     "fastapi>=0.119.0",
     "joblib>=1.5.2",
-    "pre-commit>=4.3.0",
     "scikit-learn>=1.7.2",
     "sentence-transformers>=5.1.1",
     "torch>=2.8.0",
     "transformers>=4.57.0",
     "uvicorn>=0.37.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pre-commit>=4.3.0",
+]
+test = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
 ]
