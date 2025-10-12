@@ -14,7 +14,7 @@ def welcome_root():
 
 @app.post("/predict")
 def predict(request: PredictRequest) -> PredictResponse:
-    prediction = inference.predict(model, request.dict())
+    prediction = inference.predict(model, request.model_dump())
     return PredictResponse(prediction=prediction)
 
 

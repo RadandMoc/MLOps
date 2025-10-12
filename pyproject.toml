@@ -22,4 +22,5 @@ dev = [
 test = [
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
+    "httpx>=0.28.1",
 ]
