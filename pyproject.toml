@@ -13,4 +13,5 @@ dependencies = [
     "polars",
     "pyarrow",
     "ruff",
+    "seaborn>=0.13.2",
 ]
