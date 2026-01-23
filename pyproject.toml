@@ -7,8 +7,9 @@ readme = "README.md"
 requires-python = "==3.11.*"
 
 dependencies = [
-    "apache-airflow[celery,postgres,standard,uv]==3.1.5",
+    "apache-airflow[celery,postgres,standard,uv,s3fs]==3.1.5",
     "twelvedata",
+    "apache-airflow-providers-amazon",
 ]
 
 [dependency-groups]
@@ -17,6 +18,7 @@ dev = [
 ]
 
 airflow_common = [
-    "apache-airflow[celery,postgres,standard,uv]==3.1.5",
+    "apache-airflow[celery,postgres,standard,uv,s3fs]==3.1.5",
     "requests",
+    "apache-airflow-providers-amazon",
 ]
