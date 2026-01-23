@@ -1,12 +1,8 @@
 import datetime
 import json
-import os
-
-import pendulum
 
 from airflow.providers.standard.operators.python import PythonOperator
 from dotenv import load_dotenv
-from twelvedata import TDClient
 
 from airflow import DAG
 
@@ -14,6 +10,9 @@ load_dotenv()
 
 
 def get_data(**kwargs) -> dict:
+    import os
+    from twelvedata import TDClient
+    import pendulum
     logical_date: pendulum.DateTime = kwargs["logical_date"]
 
     td = TDClient(apikey=os.environ["TWELVEDATA_API_KEY"])
