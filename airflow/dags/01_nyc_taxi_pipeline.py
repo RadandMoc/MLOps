@@ -50,6 +50,7 @@ def download_data(**kwargs):
 def process_data(input_path, **kwargs):
     import polars as pl
     import s3fs
+    import os
     
     if not input_path:
         print("No input path provided (probably skipped download).")
@@ -64,13 +65,18 @@ def process_data(input_path, **kwargs):
         }
     }
     
-    print(f"Processing data from {input_path}...")
+    local_input = "/tmp/input_data.parquet"
+    print(f"Downloading from {input_path} to {local_input}...")
     
+    fs = s3fs.S3FileSystem(**s3_opts)
     try:
-        df = pl.read_parquet(input_path, storage_options=s3_opts)
+        fs.get(input_path, local_input)
     except Exception as e:
-        print(f"Error reading file {input_path}: {e}")
+        print(f"Error downloading file from S3: {e}")
         raise e
+
+    print(f"Reading local parquet {local_input}...")
+    df = pl.read_parquet(local_input)
 
     processed_df = (
         df.group_by(
@@ -89,12 +95,23 @@ def process_data(input_path, **kwargs):
 
     year = logical_date.format("YYYY")
     month = logical_date.format("MM")
-    output_path = f"s3://{kwargs['bucket']}/{kwargs['processed_path']}/daily_rides_{year}-{month}.parquet"
     
-    print(f"Saving processed data to {output_path}...")
-    processed_df.write_parquet(output_path, storage_options=s3_opts)
+    output_path = f"s3://{kwargs['bucket']}/{kwargs['processed_path']}/daily_rides_{year}-{month}.parquet"
+    local_output = "/tmp/processed_data.parquet"
+    
+    print(f"Saving processed data locally to {local_output}...")
+    processed_df.write_parquet(local_output)
+    
+    print(f"Uploading to {output_path}...")
+    fs.put(local_output, output_path)
     
     print(processed_df.head())
+    
+    if os.path.exists(local_input):
+        os.remove(local_input)
+    if os.path.exists(local_output):
+        os.remove(local_output)
+        
     return output_path
 
 with DAG(
