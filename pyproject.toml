@@ -1,0 +1,32 @@
+[project]
+name = "mlops-homework"
+version = "0.1.0"
+description = "MLOps Homework - NYC Taxi Pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "apache-airflow[celery,postgres,standard,uv,s3fs]==3.1.5",
+    "apache-airflow-providers-amazon",
+    "apache-airflow-providers-postgres",
+    "apache-airflow-providers-fab",
+    "psycopg2-binary",
+    "polars",
+    "pyarrow",
+    "scikit-learn",
+    "pandas",
+    "s3fs",
+]
+
+[dependency-groups]
+dev = ["ruff"]
+
+airflow_common = [
+    "apache-airflow[celery,postgres,standard,uv,s3fs]==3.1.5",
+    "apache-airflow-providers-amazon",
+    "apache-airflow-providers-postgres",
+    "apache-airflow-providers-fab",
+    "polars",
+    "pyarrow",
+    "scikit-learn",
+    "pandas",
+    "s3fs",
+]
