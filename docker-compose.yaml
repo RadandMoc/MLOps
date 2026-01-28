@@ -1,0 +1,57 @@
+services:
+  weather-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.weather
+    container_name: weather-mcp
+    ports:
+      - "8001:8001"
+    env_file: .env
+    environment:
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
+    networks:
+      - mcp-network
+
+  tavily-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.tavily
+    container_name: tavily-mcp
+    ports:
+      - "8002:8002"
+    env_file: .env
+    environment:
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+    networks:
+      - mcp-network
+
+  vllm:
+    image: vllm/vllm-openai:latest
+    container_name: vllm-server
+    runtime: nvidia
+    ports:
+      - "8000:8000"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    command: >
+      --model Qwen/Qwen2.5-0.5B-Instruct
+      --dtype half
+      --max-model-len 4096
+      --gpu-memory-utilization 0.80
+      --enforce-eager
+      --trust-remote-code
+      --enable-auto-tool-choice
+      --tool-call-parser hermes
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - mcp-network
+
+networks:
+  mcp-network:
+    driver: bridge
