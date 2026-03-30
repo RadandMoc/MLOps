@@ -1,0 +1,31 @@
+[project]
+name = "sentiment-app"
+version = "0.1.0"
+dependencies = [
+    "fastapi>=0.119.0",
+    "uvicorn>=0.37.0",
+]
+
+[dependency-groups]
+integration = [
+    "pytest>=7.0.0",
+    "ruff",
+]
+
+deployment = [
+    "boto3",
+    "skl2onnx",
+    "onnx",
+    "onnxscript",
+    "torch>=2.8.0",
+    "transformers>=4.57.0",
+    "pydantic-settings",
+    "joblib",
+]
+
+inference = [
+    "onnxruntime",
+    "tokenizers",  
+    "mangum",      
+    "awslambdaric" 
+]
