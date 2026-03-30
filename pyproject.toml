@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "boto3>=1.42.4",
     "clean-text>=0.6.0",
     "fastapi>=0.119.0",
     "joblib>=1.5.2",
@@ -19,8 +20,11 @@ dependencies = [
 dev = [
     "pre-commit>=4.3.0",
 ]
-test = [
-    "pytest>=7.0.0",
-    "pytest-cov>=4.0.0",
-    "httpx>=0.28.1",
-]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+ 
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
